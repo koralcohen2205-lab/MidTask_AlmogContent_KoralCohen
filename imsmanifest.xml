@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="israeliComicsMuseum_SCORM12" version="1.0"
+          xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+          xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="
+    http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+    http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+
+  <!-- מידע כללי על הקורס -->
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+
+  <!-- מבנה הקורס -->
+  <organizations default="org1">
+    <organization identifier="org1">
+      <title>המוזיאון הישראלי לקריקטורה וקומיקס</title>
+      <item identifier="item1" identifierref="resource1" isvisible="true">
+        <title>היכל התהילה - חלוצי הקומיקס הישראלי</title>
+      </item>
+    </organization>
+  </organizations>
+
+  <!-- משאבים -->
+  <resources>
+    <resource identifier="resource1"
+              type="webcontent"
+              adlcp:scormType="sco"
+              href="index.html">
+      <!-- קבצי HTML, CSS, JS -->
+      <file href="index.html"/>
+      <file href="main.js"/>
+      <file href="styles.css"/>
+      <file href="SCORM_API_wrapper.js"/>
+
+      <!-- תמונות - Hero -->
+      <file href="images/Hero.png"/>
+
+      <!-- תמונות - אייקונים -->
+      <file href="images/nav-icon.svg"/>
+      <file href="images/nav-close.svg"/>
+
+      <!-- תמונות - חלוצים -->
+      <file href="images/FranchVein.png"/>
+      <file href="images/FridelStr.png"/>
+      <file href="images/JacobFarkash.png"/>
+      <file href="images/KarielGardosh.jpg"/>
+      <file href="images/YosefBas.png"/>
+      <file href="images/ShmuelKatz.jpg"/>
+      <file href="images/ArieNavon.jpg"/>
+    </resource>
+  </resources>
+
+</manifest>

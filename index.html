@@ -1,0 +1,425 @@
+<!doctype html>
+<!-- DOCTYPE - מגדיר שזה HTML5 (הסטנדרט המודרני) -->
+
+<!-- lang="he" - מגדיר שפת הדף לעברית (חשוב למנועי חיפוש וסורגי מסך) -->
+<!-- dir="rtl" - Right-to-Left, כיוון הטקסט מימין לשמאל -->
+<html lang="he" dir="rtl">
+
+<head>
+  <!-- meta viewport - חיוני לעיצוב רספונסיבי -->
+  <!-- width=device-width - רוחב התצוגה לפי המסך -->
+  <!-- initial-scale=1.0 - זום התחלתי 100% -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap RTL - גרסת עברית של Bootstrap -->
+  <!-- CDN (Content Delivery Network) - טעינה מהירה מהשרת הקרוב למשתמש -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.rtl.min.css">
+
+  <!-- charset - קידוד תווים, UTF-8 תומך בעברית ובכל השפות -->
+  <meta charset="utf-8" />
+
+  <!-- title - מה שמופיע בטאב הדפדפן (חשוב ל-SEO) -->
+  <title>המוזיאון הישראלי לקריקטורה וקומיקס - היכל התהילה של חלוצי הקומיקס</title>
+
+  <!-- meta description - תיאור הדף למנועי חיפוש -->
+  <meta name="description" content="גלו את סיפוריהם של 7 חלוצי הקומיקס הישראלי, תערוכה אינטראקטיבית עם חידון מרתק." />
+
+  <!-- CSS מותאם אישית - נטען אחרי Bootstrap כדי לעקוף -->
+  <link href="styles.css" rel="stylesheet" />
+
+  <!-- JavaScript Scripts -->
+  <!-- SCORM_API_wrapper.js - ספריית תקשורת עם LMS -->
+  <script src="SCORM_API_wrapper.js"></script>
+
+  <!-- main.js - הקוד העיקרי שלנו -->
+  <!-- defer - הסקריפט ירוץ אחרי שכל ה-HTML נטען -->
+  <!-- זה מונע blocking של טעינת הדף -->
+  <script src="main.js" defer></script>
+
+  <!-- Bootstrap JS Bundle - כולל Popper.js למודלים ו-dropdowns -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</head>
+
+<body>
+
+<!-- ====================================================
+     מודאל שליחה מוצלחת
+     ==================================================== -->
+
+<!-- Modal של Bootstrap -->
+<!-- fade - אפקט מעבר חלק -->
+<!-- tabindex="-1" - המודל לא נגיש דרך Tab (אבל התוכן שבו כן) -->
+<!-- aria-labelledby - מצביע על הכותרת של המודל -->
+<!-- aria-hidden="true" - מוסתר מסורגי מסך כשסגור -->
+<!-- data-bs-backdrop="static" - לא ניתן לסגור בלחיצה מחוץ למודל -->
+<!-- data-bs-keyboard="false" - לא ניתן לסגור עם ESC -->
+<div class="modal fade" id="modal-submit" tabindex="-1" aria-labelledby="submitModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+
+  <!-- modal-dialog-centered - מרכז את המודל -->
+  <!-- modal-sm - גודל קטן -->
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+
+      <!-- modal-body - גוף המודל -->
+      <div class="modal-body text-center py-5">
+
+        <!-- מצב 1: טוען (loading state) -->
+        <div id="state-loading">
+          <!-- Spinner של Bootstrap -->
+          <!-- role="status" - ARIA role לאינדיקטור טעינה -->
+          <div class="spinner-border text-primary mb-3" role="status">
+            <!-- visually-hidden - מוסתר ויזואלית אבל נשמע בסורגי מסך -->
+            <span class="visually-hidden">שליחה</span>
+          </div>
+          <p class="mb-0">שליחה</p>
+        </div>
+
+        <!-- מצב 2: הצלחה (success state) -->
+        <!-- d-none - display: none (class של Bootstrap) -->
+        <div id="state-success" class="d-none">
+          <!-- SVG Icon - אייקון סימן וי -->
+          <!-- role="img" - מגדיר שזה תמונה -->
+          <!-- aria-label - תיאור לסורגי מסך -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="bi bi-check-circle-fill text-success mb-3" viewBox="0 0 16 16" role="img" aria-label="סמל הצלחה">
+            <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+          </svg>
+
+          <!-- h2 - כותרת רמה 2 -->
+          <!-- id - מקושר ל-aria-labelledby -->
+          <h2 id="submitModalLabel" class="mb-3">התשובות נשלחו בהצלחה!</h2>
+
+          <!-- כפתור סגירה -->
+          <!-- data-bs-dismiss - Bootstrap סוגר את המודל -->
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">סגירה</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================
+     מודאל מידע על חלוצים
+     ==================================================== -->
+
+<div class="modal fade" id="pioneerModal" tabindex="-1" aria-labelledby="pioneerModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <!-- modal-header - כותרת המודל -->
+      <div class="modal-header">
+        <!-- fs-5 - font-size 5 (גודל גופן מוגדר מראש) -->
+        <h2 class="modal-title fs-5" id="pioneerModalLabel">כותרת</h2>
+
+        <!-- btn-close - כפתור X לסגירה -->
+        <!-- aria-label - תיאור לסורגי מסך (כי אין טקסט) -->
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="סגור חלון"></button>
+      </div>
+
+      <div class="modal-body">
+        <!-- תמונה - src ו-alt יתמלאו ב-JavaScript -->
+        <img id="modalImg" class="modal-pioneer-img" src="" alt="">
+
+        <!-- פסקה לטקסט הביוגרפיה -->
+        <p id="modalText" style="margin-top:12px;"></p>
+
+        <!-- קישור למידע נוסף -->
+        <!-- target="_blank" - נפתח בטאב חדש -->
+        <!-- rel="noopener noreferrer" - אבטחה: מונע גישה ל-window.opener -->
+        <a id="modalMoreLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-link p-0">
+          למידע נוסף
+          <!-- הודעה נסתרת ויזואלית אבל נשמעת בסורג מסך -->
+          <span class="visually-hidden">(נפתח בחלון חדש)</span>
+        </a>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">סגירה</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================
+     תוכן הדף הראשי
+     ==================================================== -->
+
+<!-- container - div עוטף ראשי -->
+<div id="container">
+
+  <!-- ========== Navigation ========== -->
+  <!-- role="navigation" - ARIA role לניווט -->
+  <!-- aria-label - תיאור התפריט לסורגי מסך -->
+  <nav role="navigation" aria-label="תפריט ניווט ראשי">
+
+    <!-- כפתור פתיחת תפריט במובייל -->
+    <!-- onclick - קריאה ישירה לפונקציה (לא best practice אבל נפוץ) -->
+    <!-- aria-expanded - מציין אם התפריט פתוח (false בהתחלה) -->
+    <!-- aria-controls - מצביע על האלמנט שהכפתור שולט בו -->
+    <button id="nav-button" class="btn-mobile" onclick="toggleNav()" aria-label="פתח תפריט ניווט" aria-expanded="false" aria-controls="main-nav">
+      <!-- aria-hidden="true" - האייקון דקורטיבי, לא צריך להישמע -->
+      <img src="images/nav-icon.svg" alt="" aria-hidden="true">
+    </button>
+
+    <!-- רשימת הניווט -->
+    <!-- hide-mobile - class מותאם שמסתיר במובייל בברירת מחדל -->
+    <ul id="main-nav" class="flex-container-nav hide-mobile">
+
+      <!-- כפתור סגירת תפריט (רק במובייל) -->
+      <button id="close-nav-button" class="btn-mobile" onclick="toggleNav()" aria-label="סגור תפריט ניווט">
+        <img src="images/nav-close.svg" alt="" aria-hidden="true">
+      </button>
+
+      <!-- פריטי תפריט -->
+      <!-- # בלינקים מפנה לאלמנטים באותו הדף (anchor links) -->
+      <li><a href="#pioneers-section">גלריה</a></li>
+      <li><a href="#quiz">חידון</a></li>
+      <li><a href="#contact">צרו קשר</a></li>
+    </ul>
+  </nav>
+
+  <!-- ========== Main Content ========== -->
+  <!-- main - האלמנט הראשי של התוכן (רק אחד בדף) -->
+  <main id="main-content">
+
+    <!-- ===== HERO Section ===== -->
+    <!-- section - חלק עצמאי בדף -->
+    <!-- aria-labelledby - מקשר את הסקשן לכותרת שלו -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-cloud">
+
+        <!-- h1 - הכותרת הראשית (רק אחת בדף!) -->
+        <!-- <br> - שבירת שורה -->
+        <h1 id="hero-title">ברוכים הבאים להיכל התהילה
+          <br>
+          של חלוצי הקומיקס בישראל!</h1>
+
+        <!-- טופס חיפוש -->
+        <!-- role="search" - ARIA role לחיפוש -->
+        <!-- aria-label - תיאור הטופס -->
+        <form class="hero-search" role="search" aria-label="חיפוש חלוצים">
+
+          <!-- label - תווית לשדה קלט -->
+          <!-- for="searchInput" - מקשר ל-input -->
+          <!-- visually-hidden - מוסתר ויזואלית אבל נשמע -->
+          <label for="searchInput" class="visually-hidden">הקלידו שם חלוץ לחיפוש - התוצאות יופיעו באופן מיידי</label>
+
+          <!-- input type="search" - שדה חיפוש (יש לו X לניקוי) -->
+          <!-- placeholder - טקסט רמז שנעלם בהקלדה -->
+          <!-- aria-live="polite" - מכריז על שינויים בעדינות -->
+          <!-- aria-describedby - מקשר למידע נוסף -->
+          <input id="searchInput" class="hero-input" type="search" placeholder="הקלידו לחיפוש חלוץ" aria-label="חיפוש חלוץ - התוצאות מתעדכנות באופן אוטומטי" aria-live="polite" aria-describedby="search-status">
+
+          <!-- Live region - אזור שסורגי מסך מקריאים אוטומטית -->
+          <!-- role="status" - מציין שזה הודעת סטטוס -->
+          <!-- aria-atomic="true" - קורא את כל התוכן בכל פעם -->
+          <div id="search-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== Pioneers Gallery ===== -->
+    <section id="pioneers-section" aria-labelledby="pioneers-heading">
+
+      <!-- h2 - כותרת רמה 2 (תת-כותרת) -->
+      <h2 id="pioneers-heading" class="visually-hidden">גלריית חלוצי הקומיקס הישראלי</h2>
+
+      <!-- ul - unordered list (רשימה לא ממוספרת) -->
+      <!-- role="list" - ARIA role (לפעמים CSS מסיר את ה-list semantics) -->
+      <!-- הרשימה תתמלא ב-JavaScript -->
+      <ul id="pioneersList" class="flex-container-subjects" role="list"></ul>
+    </section>
+  </main>
+
+  <!-- ========== Quiz Section ========== -->
+  <!-- py-5 - padding vertical (למעלה ולמטה) -->
+  <section id="quiz" class="py-5" aria-labelledby="quiz-heading">
+    <div class="container">
+
+      <!-- header - כותרת הסקשן -->
+      <header class="mb-4">
+        <!-- h3 - כותרת רמה 3 -->
+        <!-- mb-1 - margin-bottom קטן -->
+        <h2 id="quiz-heading" class="h3 mb-1">כמה אתם מכירים את חלוצי הקומיקס הישראלי?</h2>
+
+        <!-- p - פסקה -->
+        <p id="quiz-help" class="mb-0">השיבו על החידון ותגלו! בסיום לחצו על "בדיקה".</p>
+
+        <!-- הודעה על שדות חובה -->
+        <!-- text-danger - טקסט אדום (Bootstrap) -->
+        <p id="required-note" class="small text-danger mt-2">* כל הסעיפים הינם חובה</p>
+      </header>
+
+      <!-- ===== טופס החידון ===== -->
+      <!-- method="post" - לא ממש בשימוש כי יש preventDefault -->
+      <!-- aria-describedby - מקשר להודעות עזר -->
+      <!-- novalidate - מבטל ולידציה אוטומטית של הדפדפן (נעשה ידנית) -->
+      <form id="quiz-form" method="post" aria-describedby="quiz-help required-note" novalidate>
+
+        <!-- vstack - Vertical stack (Bootstrap) -->
+        <!-- gap-4 - רווח בין אלמנטים -->
+        <div class="vstack gap-4">
+
+          <!-- ========== שאלה 1: Single choice ========== -->
+          <!-- article - יחידת תוכן עצמאית -->
+          <!-- p-3 - padding מכל הצדדים -->
+          <!-- border, rounded-3 - עיצוב Bootstrap -->
+          <article class="p-3 border rounded-3 bg-white quiz-card">
+
+            <!-- h5 - כותרת רמה 5 (קטנה יותר) -->
+            <h3 class="h5" id="q1-title">1) מי מהקריקטוריסטים הבאים יצר את דמותו של ״שרוליק״, סמל הצבר הישראלי?</h3>
+
+            <!-- סימון שדה חובה -->
+            <p class="mb-2">
+              <!-- aria-hidden - הכוכבית דקורטיבית -->
+              <span class="text-danger" aria-hidden="true">*</span>
+              <!-- ההודעה האמיתית לסורגי מסך -->
+              <span class="visually-hidden">שדה חובה</span>
+            </p>
+
+            <!-- fieldset - קיבוץ inputs קשורים -->
+            <!-- legend - כותרת ל-fieldset -->
+            <fieldset aria-labelledby="q1-title">
+              <legend class="visually-hidden">בחרו תשובה אחת</legend>
+
+              <!-- Radio buttons - בחירה יחידה -->
+              <!-- form-check - class של Bootstrap -->
+              <div class="form-check">
+                <!-- type="radio" - כפתור רדיו -->
+                <!-- name="q1" - כל ה-radios באותו name שייכים לקבוצה אחת -->
+                <!-- required - שדה חובה -->
+                <input class="form-check-input" type="radio" name="q1" id="q1a" value="arie" required>
+
+                <!-- label - תווית, מקושרת ל-input דרך for -->
+                <label class="form-check-label" for="q1a">אריה נבון</label>
+              </div>
+
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="q1" id="q1b" value="dosh">
+                <label class="form-check-label" for="q1b">קריאל גרדוש (דוש)</label>
+              </div>
+
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="q1" id="q1c" value="zeev">
+                <label class="form-check-label" for="q1c">יעקב פרקש (זאב)</label>
+              </div>
+
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="q1" id="q1d" value="peretz">
+                <label class="form-check-label" for="q1d">פרנץ ויינריך</label>
+              </div>
+            </fieldset>
+          </article>
+
+          <!-- ========== שאלה 2: Multi choice ========== -->
+          <article class="p-3 border rounded-3 bg-white quiz-card">
+            <h3 class="h5" id="q2-title">2) אילו מהקריקטוריסטים הבאים היו ניצולי שואה? סמנו את כל התשובות הנכונות:</h3>
+            <p class="mb-2">
+              <span class="text-danger" aria-hidden="true">*</span>
+              <span class="visually-hidden">שדה חובה</span>
+            </p>
+
+            <fieldset aria-labelledby="q2-title">
+              <legend class="visually-hidden">בחרו אפשרות אחת או יותר</legend>
+
+              <!-- Checkboxes - בחירה מרובה -->
+              <!-- type="checkbox" - ריבועי סימון -->
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="q2" id="q2a" value="zeev">
+                <label class="form-check-label" for="q2a">יעקב פרקש (זאב)</label>
+              </div>
+
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="q2" id="q2b" value="shmuel">
+                <label class="form-check-label" for="q2b">שמואל כץ</label>
+              </div>
+
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="q2" id="q2c" value="fridl">
+                <label class="form-check-label" for="q2c">פרידל שטרן</label>
+              </div>
+
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="q2" id="q2d" value="peretz">
+                <label class="form-check-label" for="q2d">פרנץ ויינריך</label>
+              </div>
+
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="q2" id="q2e" value="arie">
+                <label class="form-check-label" for="q2e">אריה נבון</label>
+              </div>
+            </fieldset>
+
+            <!-- form-text - טקסט עזר (Bootstrap) -->
+            <p class="form-text mb-0" id="q2-hint">יש לבחור לפחות אפשרות אחת.</p>
+          </article>
+
+          <!-- ========== שאלה 3: Open text ========== -->
+          <article class="p-3 border rounded-3 bg-white quiz-card">
+            <h3 class="h5" id="q3-title">3) כיצד הקריקטורות של המאיירים שתוארו משקפות את החיים והחברה בישראל בתקופתם?</h3>
+
+            <label class="form-label" for="q3input">
+              <span class="text-danger" aria-hidden="true">*</span>
+              <span class="visually-hidden">שדה חובה</span>
+            </label>
+
+            <!-- textarea - שדה טקסט רב-שורתי -->
+            <!-- minlength, maxlength - אורך מינימלי ומקסימלי -->
+            <!-- required - חובה -->
+            <!-- aria-required - ARIA parallel של required -->
+            <!-- rows - מספר שורות מוצג -->
+            <textarea id="q3input" name="q3" class="form-control"
+                      placeholder="כתבו תשובה קצרה (בין 30 ל-200 תווים)"
+                      minlength="30" maxlength="200" required
+                      aria-required="true"
+                      aria-describedby="q3-hint"
+                      rows="6"></textarea>
+
+            <!-- הודעת עזר -->
+            <div class="form-text" id="q3-hint">יש להזין בין 30 ל-200 תווים.</div>
+          </article>
+
+          <!-- ===== כפתורי הטופס ===== -->
+          <!-- d-flex - display flex -->
+          <!-- flex-wrap - שבירת שורה אם צריך -->
+          <!-- align-items-center - יישור אנכי למרכז -->
+          <div class="d-flex flex-wrap gap-2 align-items-center">
+
+            <!-- type="submit" - כפתור שליחה (מפעיל את ה-submit event) -->
+            <button type="submit" id="btn-check" class="btn btn-primary">בדיקה</button>
+
+            <!-- type="reset" - כפתור איפוס (מפעיל את ה-reset event) -->
+            <button type="reset" class="btn btn-outline-secondary">ניקוי</button>
+
+            <!-- כפתור שליחה סופית -->
+            <!-- type="button" - כפתור רגיל (לא submit) -->
+            <!-- onclick - קריאה ישירה לפונקציה -->
+            <!-- disabled - מושבת בהתחלה -->
+            <!-- aria-disabled - ARIA parallel -->
+            <button type="button" id="btn-finalize" class="btn btn-success" onclick="finalizeAndCloseLMSConnection()" disabled aria-disabled="true">
+              שליחה
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+
+  <!-- ========== Contact Section ========== -->
+  <!-- py-4 - padding vertical -->
+  <!-- text-center - יישור טקסט למרכז -->
+  <section id="contact" class="py-4 text-center contact-black">
+    <div class="container">
+      <h2 id="contact-heading" class="h4">צרו קשר</h2>
+      <p>לשאלות ופניות: comicpioneers@gmail.com</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- סוף body - כל הסקריפטים כבר נטענו ב-head עם defer -->
+</body>
+
+</html>
